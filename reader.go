@@ -8,6 +8,10 @@ import (
 	"unsafe"
 )
 
+// maxFieldNum is the maximum valid protobuf field number (2^29 - 1).
+// See https://protobuf.dev/programming-guides/proto3/#assigning
+const maxFieldNum = (1 << 29) - 1
+
 // FieldContext represents a single protobuf-encoded field after NextField() or FieldByNum() call.
 type FieldContext struct {
 	// FieldNum is the number of protobuf field read after NextField() or FieldByNum() call.
@@ -65,7 +69,7 @@ func (fc *FieldContext) FieldByNum(src []byte, fieldNum uint32) (bool, error) {
 func (fc *FieldContext) NextField(src []byte) ([]byte, error) {
 	if len(src) >= 2 {
 		n := uint16(src[0])<<8 | uint16(src[1])
-		if (n&0x8080 == 0) && (n&0x0700 == (uint16(wireTypeLen) << 8)) {
+		if (n&0x8080 == 0) && (n&0x0700 == (uint16(wireTypeLen) << 8)) && (n >= 0x0800) {
 			// Fast path - read message with the length smaller than 0x80 bytes.
 			msgLen := int(n & 0xff)
 			src = src[2:]
@@ -98,9 +102,12 @@ func (fc *FieldContext) NextField(src []byte) ([]byte, error) {
 		}
 		src = src[offset:]
 		fieldNum = tag >> 3
-		if fieldNum > math.MaxUint32 {
-			return src, fmt.Errorf("fieldNum=%d is bigger than uint32max=%d", fieldNum, uint64(math.MaxUint32))
+		if fieldNum > maxFieldNum {
+			return src, fmt.Errorf("fieldNum=%d is bigger than maxFieldNum=%d", fieldNum, maxFieldNum)
 		}
+	}
+	if fieldNum == 0 {
+		return src, fmt.Errorf("fieldNum cannot be 0")
 	}
 
 	wt := wireType(tag & 0x07)
