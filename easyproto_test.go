@@ -68,7 +68,7 @@ func TestMarshaler(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageInt32(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []int32{0, -1, 1, 1<<31 - 1, -1 << 31, -1<<31 + 1} {
 			// Marshal int32
 			m := mp.Get()
@@ -101,7 +101,7 @@ func TestMarshalUnmarshalMessageInt32(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageInt64(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []int64{0, -1, 1, 1<<63 - 1, -1 << 63, -1<<63 + 1} {
 			// Marshal int64
 			m := mp.Get()
@@ -134,7 +134,7 @@ func TestMarshalUnmarshalMessageInt64(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageUint32(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []uint32{0, 1, 2, 1<<32 - 1, 1<<32 - 2} {
 			// Marshal uint32
 			m := mp.Get()
@@ -167,7 +167,7 @@ func TestMarshalUnmarshalMessageUint32(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageUint64(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []uint64{0, 1, 2, 1<<64 - 1, 1<<64 - 2} {
 			// Marshal uint64
 			m := mp.Get()
@@ -200,7 +200,7 @@ func TestMarshalUnmarshalMessageUint64(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageSint32(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []int32{0, -1, 1, 1<<31 - 1, -1 << 31, -1<<31 + 1} {
 			// Marshal sint32
 			m := mp.Get()
@@ -233,7 +233,7 @@ func TestMarshalUnmarshalMessageSint32(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageSint64(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []int64{0, -1, 1, 1<<63 - 1, -1 << 63, -1<<63 + 1} {
 			// Marshal sint64
 			m := mp.Get()
@@ -266,7 +266,7 @@ func TestMarshalUnmarshalMessageSint64(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageBool(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []bool{true, false} {
 			// Marshal bool
 			m := mp.Get()
@@ -299,7 +299,7 @@ func TestMarshalUnmarshalMessageBool(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageFixed64(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []uint64{0, 1, 2, 1<<64 - 1, 1<<64 - 2} {
 			// Marshal fixed64
 			m := mp.Get()
@@ -332,7 +332,7 @@ func TestMarshalUnmarshalMessageFixed64(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageSfixed64(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []int64{0, -1, 1, 1<<63 - 1, -1 << 63, -1<<63 + 1} {
 			// Marshal sfixed64
 			m := mp.Get()
@@ -365,7 +365,7 @@ func TestMarshalUnmarshalMessageSfixed64(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageDouble(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []float64{0, -1, 1, 1.0 / 3, -1.0 / 3, 1.234e43, -323.34387e-4} {
 			// Marshal double
 			m := mp.Get()
@@ -398,7 +398,7 @@ func TestMarshalUnmarshalMessageDouble(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageString(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []string{"", "foo", "foo bar baz"} {
 			// Marshal string
 			m := mp.Get()
@@ -431,7 +431,7 @@ func TestMarshalUnmarshalMessageString(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageBytes(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []string{"", "foo", "foo bar baz"} {
 			// Marshal bytes
 			m := mp.Get()
@@ -464,7 +464,7 @@ func TestMarshalUnmarshalMessageBytes(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageFixed32(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []uint32{0, 1, 2, 1<<32 - 1, 1<<32 - 2} {
 			// Marshal fixed32
 			m := mp.Get()
@@ -497,7 +497,7 @@ func TestMarshalUnmarshalMessageFixed32(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageSfixed32(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []int32{0, -1, 1, 1<<31 - 1, -1 << 31, -1<<31 + 1} {
 			// Marshal sfixed32
 			m := mp.Get()
@@ -530,7 +530,7 @@ func TestMarshalUnmarshalMessageSfixed32(t *testing.T) {
 }
 
 func TestMarshalUnmarshalMessageFloat(t *testing.T) {
-	for _, fieldNum := range []uint32{0, 1, 10, 1000, 1<<32 - 1} {
+	for _, fieldNum := range []uint32{1, 10, 15, 16, 1000, 19000, maxFieldNum} {
 		for _, value := range []float32{0, -1, 1, 1.0 / 3, -1.0 / 3, 1.234e20, -323.34387e-4} {
 			// Marshal float
 			m := mp.Get()
@@ -1531,6 +1531,28 @@ func TestNextFieldFailure(t *testing.T) {
 
 	// too big fieldNum
 	f([]byte{0xff, 0xff, 0xff, 0xff, 0xff, 0x7f})
+	// fieldNum = maxFieldNum + 1 (1<<29)
+	f([]byte{0x80, 0x80, 0x80, 0x80, 0x10, 0x00})
+	// fieldNum = math.MaxUint32
+	f([]byte{0xf8, 0xff, 0xff, 0xff, 0x7f, 0x00})
+
+	// zero fieldNum across wire types (including 2-byte fast path and overlong varint tags)
+	f([]byte{byte(0<<3 | wireTypeVarint), 0x00})
+	f([]byte{byte(0<<3 | wireTypeLen), 0x00})
+	f([]byte{byte(0<<3 | wireTypeLen), 0x01, 0xab})
+	f([]byte{0x80, 0x00, 0x00})
+	f([]byte{0x82, 0x00, 0x00})
+	f([]byte{byte(0<<3 | wireTypeI32), 0x00, 0x00, 0x00, 0x00})
+	f([]byte{byte(0<<3 | wireTypeI64), 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00})
+
+	// verify invalid field numbers do not mutate an existing FieldContext
+	fc := FieldContext{FieldNum: 7, wireType: wireTypeVarint, intValue: 42}
+	if _, err := fc.NextField([]byte{byte(0<<3 | wireTypeLen), 0x00}); err == nil {
+		t.Fatalf("expecting non-nil error for zero fieldNum")
+	}
+	if fc.FieldNum != 7 || fc.wireType != wireTypeVarint || fc.intValue != 42 {
+		t.Fatalf("FieldContext was mutated on invalid fieldNum error: %+v", fc)
+	}
 
 	// incorrectly encoded varint
 	f([]byte{1 << 3, 0xff})
